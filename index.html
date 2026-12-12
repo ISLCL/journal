@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c35">
+
+  <title>Lingua Constructa | ISLCL</title>
+
+  <style>
+    :root {
+      --navy: #101c35;
+      --navy-light: #1b2c4c;
+      --gold: #c6a45c;
+      --background: #f5f6f8;
+      --text: #263248;
+      --muted: #697386;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 55px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #d7dce5;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 0 22px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 1.6rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+    }
+
+    #article-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .article-link {
+      display: block;
+      background: white;
+      padding: 20px 24px;
+      border-left: 4px solid var(--gold);
+      text-decoration: none;
+      color: var(--navy);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .article-link:hover {
+      background: #edf0f5;
+      transform: translateX(4px);
+    }
+
+    .article-number {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    #status {
+      color: var(--muted);
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #d7dce5;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 70px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      main {
+        margin: 30px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Lingua Constructa</h1>
+    <p>The Journal of the International Society for the Linguistics of Constructed Languages</p>
+  </header>
+
+  <main>
+    <h2 class="section-title">Published Articles</h2>
+
+    <div id="article-list">
+      <p id="status">Loading articles...</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Published by
+      <a href="https://github.com/ISLCL/">ISLCL</a>
+    </p>
+    <p>International Society for the Linguistics of Constructed Languages</p>
+  </footer>
+
+  <script>
+    async function loadArticles() {
+      const list = document.getElementById("article-list");
+
+      try {
+        const response = await fetch("n.txt");
+
+        if (!response.ok) {
+          throw new Error("Could not load article count.");
+        }
+
+        const count = Number((await response.text()).trim());
+
+        if (!Number.isInteger(count) || count < 0) {
+          throw new Error("Invalid article count.");
+        }
+
+        list.innerHTML = "";
+
+        if (count === 0) {
+          list.innerHTML = "<p id='status'>No articles have been published yet.</p>";
+          return;
+        }
+
+        for (let i = 1; i <= count; i++) {
+          const link = document.createElement("a");
+          link.className = "article-link";
+          link.href = `article/${i}.html`;
+
+          const number = document.createElement("span");
+          number.className = "article-number";
+          number.textContent = `Article ${i}`;
+
+          const title = document.createElement("span");
+          title.className = "article-title";
+          title.textContent = `Read Article ${i}`;
+
+          link.appendChild(number);
+          link.appendChild(title);
+          list.appendChild(link);
+        }
+
+      } catch (error) {
+        list.innerHTML =
+          "<p id='status'>Articles could not be loaded. Please try again later.</p>";
+        console.error(error);
+      }
+    }
+
+    loadArticles();
+  </script>
+
+</body>
+</html>
