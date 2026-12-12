@@ -1,6 +1,8 @@
 # Lingua Constructa
 JOURNAL OF CONSTRUCTED LANGUAGE LINGUISTICS
 
+---
+
 **The Journal of the International Society for the Linguistics of Constructed Languages (ISLCL)**
 
 Lingua Constructa is an academic journal dedicated to the linguistic study of constructed languages (conlangs).
