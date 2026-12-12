@@ -1,6 +1,5 @@
 # Lingua Constructa
-— JOURNAL OF CONSTRUCTED LANGUAGE LINGUISTICS
-
+JOURNAL OF CONSTRUCTED LANGUAGE LINGUISTICS
 
 **The Journal of the International Society for the Linguistics of Constructed Languages (ISLCL)**
 
