@@ -32,16 +32,21 @@ jobs:
       - name: Convert Markdown to HTML
         run: python scripts/build_articles.py
 
-      - name: Commit generated articles
+      - name: Count articles
+        run: |
+          count=$(find article-md -maxdepth 1 -type f -name '*.md' | wc -l)
+          echo "$count" > n.txt
+
+      - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add article/
+          git add article/ n.txt
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Build journal articles"
+            git commit -m "Build journal articles and update article count"
             git push
           fi
